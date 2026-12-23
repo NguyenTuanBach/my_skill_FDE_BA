@@ -1,0 +1,75 @@
+{
+  "skills": {
+    "diagram-design": {
+      "commit": "f6db0decea96de66b901331a0f79a8d4b147ebae",
+      "computedHash": "131d0484db90409d4663ba9c7236a7ffd8708cf66abf33a53c746e4e3170abc3",
+      "skillPath": "skills/diagram-design/SKILL.md",
+      "source": "cathrynlavery/diagram-design",
+      "sourceType": "github"
+    },
+    "diagramming-processes": {
+      "commit": "85e53729dd959a2795d593d6769068e342cf3486",
+      "computedHash": "bcf4e3e01a37de911885c59106ecbecd062ab61476965d329accfa1390782869",
+      "skillPath": "plugins/technical-writer/skills/diagramming-processes/SKILL.md",
+      "source": "riekelt/technical-writer",
+      "sourceType": "github"
+    },
+    "draw-io-diagram-generator": {
+      "commit": "a06ba06d11f41b996f8c246e2a452e1bf3a17950",
+      "computedHash": "1907e19708f9e7c0f9de66ff3725bede2c7524c72e9fc418b40c67939b7ca0a7",
+      "skillPath": "skills/draw-io-diagram-generator/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "excalidraw-diagram-generator": {
+      "commit": "a06ba06d11f41b996f8c246e2a452e1bf3a17950",
+      "computedHash": "92f0577c08dede6615ec5c9260aae9a41ded67803f1591425601488654f8a890",
+      "skillPath": "skills/excalidraw-diagram-generator/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "grill-with-docs": {
+      "commit": "5863806dd4e15c63174bee4e7515a4256792ecfa",
+      "computedHash": "02e258f41d210f9b2e7cce9faf62b3c59e8fcebe5d2736369c3cd07d471324f8",
+      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "higgsfield-youtube-thumbnail": {
+      "commit": "27000402070db19d958789d05b3b52b6f4718d7c",
+      "computedHash": "e95fdabc5eb58b61ef75cc844ccde91e0162082a907d5164d260ba201cab2b71",
+      "skillPath": "higgsfield-youtube-thumbnail/SKILL.md",
+      "source": "higgsfield-ai/skills",
+      "sourceType": "github"
+    },
+    "prototype": {
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "computedHash": "00fb13a91dbb746e2be91ae4dd67c4cc1f9907351f2d404a0cc6c849be1ebd95",
+      "skillPath": "skills/prototype/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "use-case": {
+      "commit": "8229afd8da1e8836e5f2ba29049e69165700e8c6",
+      "computedHash": "3ad8fbd6463af1f7c4213490381cf74e531b3c8f9e118ddcfa8ee10d39b2bc66",
+      "skillPath": "skills/use-case/SKILL.md",
+      "source": "jdm4pku/re-skills",
+      "sourceType": "github"
+    },
+    "use-case-development": {
+      "commit": "ddcf16ef7b20f26f0560ab0c40e04a2c7e97a66a",
+      "computedHash": "42ed52dd8ebe34924f88ecee1f853bc0bf22bb833a045445d54061ea2a64407c",
+      "skillPath": "plugins/business-analyst/skills/use-case-development/SKILL.md",
+      "source": "spjoshis/claude-code-plugins",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FDE là gì</title>
+<meta name="claude:search" content="Trang giải thích vai trò FDE (Forward Deployed Engineer) bằng tiếng Việt cho người đang làm BA: biểu đồ so sánh các vai trò, một dự án mẫu xem theo từng giai đoạn, bảng BA và FDE, tài liệu cần viết, câu hỏi tự kiểm tra và danh sách nguồn. Nền trắng, chữ đen, điểm nhấn đỏ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef3f5);--soft:light-dark(#4a5459,#aebcc3);--panel:light-dark(#e3ecf0,#1b2a32);--line:light-dark(#b9c8cf,#3a4d57);--red:light-dark(#d9110a,#ff5a4d);--fill:#d9110a;--slate:light-dark(#2e6f8e,#7dbad6);--part:light-dark(#a9c6d3,#35596b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.band>*{max-width:1160px;margin-inline:auto}
+.tint{background:var(--panel)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:12px}h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}.lead{font-size:18px;margin-top:16px}
+.note{font-size:14px;color:var(--soft)}
+a{color:var(--slate)}
+header.band{padding-top:0}header .tab{width:56px;height:18px;background:var(--fill);margin:0 0 24px}
+header .in{display:block}
+/* biểu đồ vai trò */
+.cover{margin-top:28px;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:170px repeat(6,minmax(0,1fr));gap:3px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.row b{font-weight:500}.row i{height:26px;display:block}.row .f{background:var(--slate)}.row .p{background:var(--part)}
+.row.head{font-size:14px;color:var(--soft);align-items:end;line-height:1.3}
+.row.me b{font-weight:600;font-size:19px;color:var(--red)}.row.me i{height:44px}.row.me .f{background:var(--fill)}.row.me .p{background:color-mix(in srgb,var(--fill) 45%,var(--bg))}
+/* dự án mẫu */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:20px auto 0}
+.steps button{font:inherit;font-weight:500;line-height:1.3;min-height:56px;padding:8px 10px;border:0;border-bottom:4px solid var(--line);background:var(--bg);color:var(--ink);text-align:left;cursor:pointer}
+.steps button[aria-selected=true]{background:var(--fill);color:#fff;border-color:var(--fill)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.pane{background:var(--bg);padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:3fr 2fr;gap:clamp(20px,4vw,48px)}
+.pane[hidden]{display:none}.pane+.pane{margin-top:3px}
+.pane dl{margin:0}.pane dt{font-weight:600;margin-top:12px}.pane dt:first-child{margin-top:0}.pane dd{margin:2px 0 0}
+blockquote{margin:0 0 14px;font:600 21px/1.35 "Source Serif 4",Georgia,serif}
+/* bảng */
+table{width:100%;border-collapse:collapse;margin-top:16px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 14px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:10px 14px 10px 0;vertical-align:top}
+td:first-child{font-weight:600}
+code{font:14px/1.5 Consolas,"Cascadia Mono",monospace;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px;border-top:2px solid var(--ink);padding-top:16px}
+.nums b{display:block;font:600 clamp(30px,4.5vw,46px)/1.05 "Source Serif 4",Georgia,serif;color:var(--red)}
+ul,ol{margin:0;padding-left:20px}li{margin-bottom:8px;max-width:66ch}
+/* tự kiểm tra */
+.q{border-top:1px solid var(--line);padding:18px 0}.q p{font-weight:600}
+.q button{display:block;width:100%;max-width:760px;text-align:left;font:inherit;line-height:1.45;min-height:44px;padding:10px 14px;margin-top:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.q button.on{border:2px solid var(--slate)}.q button.right{background:var(--slate);color:light-dark(#fff,#10191e);border-color:var(--slate)}
+.q output{display:block;margin-top:10px;max-width:68ch}
+@media(max-width:760px){.pane,.two{grid-template-columns:1fr}}
+@media(max-width:600px){
+.row{grid-template-columns:repeat(6,minmax(0,1fr))}.row b{grid-column:1/-1}.row.head{font-size:13px}.row.head b{display:none}
+.steps{grid-template-columns:1fr}.steps button{min-height:44px}.nums{grid-template-columns:1fr;gap:14px}
+.stack{font-size:15px}.stack thead{display:none}.stack tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}.stack td{display:block;border:0;padding:3px 0}.stack td:first-child{font-size:17px}.stack td:not(:first-child)::before{content:attr(data-l) ": ";color:var(--soft)}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="in">
+<div class="tab"></div>
+<h1>FDE là kỹ sư làm việc cạnh khách hàng cho đến khi phần mềm được dùng thật</h1>
+<p class="lead">FDE viết tắt của Forward Deployed Engineer, tạm dịch là kỹ sư triển khai tại chỗ khách hàng. Các vai trò khác thường phụ trách một đoạn. FDE đi hết con đường, từ lúc khách nói “bên anh cần cái này” đến lúc nhân viên của khách dùng nó hằng ngày.</p>
+<div class="cover" role="img" aria-label="Biểu đồ so sánh phần việc của năm vai trò quen thuộc với FDE qua sáu bước của một dự án. FDE có mặt ở cả sáu bước.">
+<div class="row head"><b></b><span>Tìm vấn đề</span><span>Chốt yêu cầu</span><span>Viết code</span><span>Kiểm thử</span><span>Đưa vào dùng</span><span>Rút bài học</span></div>
+<div class="row"><b>BA</b><i class="f"></i><i class="f"></i><i></i><i class="p"></i><i class="p"></i><i></i></div>
+<div class="row"><b>Kỹ sư giải pháp</b><i class="p"></i><i class="f"></i><i class="p"></i><i></i><i></i><i></i></div>
+<div class="row"><b>Tư vấn</b><i class="f"></i><i class="f"></i><i></i><i></i><i class="p"></i><i></i></div>
+<div class="row"><b>Lập trình viên</b><i></i><i class="p"></i><i class="f"></i><i class="p"></i><i class="p"></i><i></i></div>
+<div class="row"><b>Tester</b><i></i><i></i><i></i><i class="f"></i><i class="p"></i><i></i></div>
+<div class="row me"><b>FDE</b><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="p"></i></div>
+</div>
+<p class="note" style="margin-top:10px">Ô đậm: chịu trách nhiệm chính. Ô nhạt: có tham gia. Đây là cách tôi tổng hợp để dễ hình dung; mỗi công ty chia việc khác nhau. “Rút bài học” là mang điều học được về sản phẩm chung. Đó là lý tưởng của vai trò, nhưng theo The Pragmatic Engineer, đa số FDE trên thực tế có vẻ chưa làm điều này.</p>
+</div></header>
+
+<section class="band tint">
+<h2>Xem một dự án từ đầu đến cuối</h2>
+<p>Công ty Minh Phát (giả định) bán thiết bị điện, có 6 nhân viên chăm sóc khách hàng. Bấm từng giai đoạn để xem FDE làm gì. Mốc tuần chỉ là gợi ý.</p>
+<div class="steps" role="tablist" aria-label="Các giai đoạn của dự án"></div>
+<div id="panes">
+<div class="pane" data-t="Tuần 0: Nhận việc"><div><blockquote>“Làm cho anh con chatbot trả lời khách 24/7.”</blockquote><p>FDE chưa nhận lời làm chatbot. FDE hỏi: ai chịu trách nhiệm phía khách, có dữ liệu thật không, con số nào phải thay đổi, và sau này ai vận hành?</p><p>Nếu chưa ai trả lời được, đó là việc đầu tiên phải giải quyết.</p></div><dl><dt>Kết quả</dt><dd>Chị Hạnh, trưởng nhóm CSKH, là người chịu trách nhiệm. Có hẹn ngày cấp dữ liệu.</dd><dt>Tài liệu</dt><dd>Bản nháp brief, nửa trang</dd><dt>BA thấy quen không?</dt><dd>Quen. Đây là bước xác định các bên liên quan.</dd></dl></div>
+<div class="pane" data-t="Tuần 1–2: Tìm hiểu"><div><blockquote>“Thật ra tụi em tìm chính sách mệt nhất, có 40 file.”</blockquote><p>FDE ngồi cạnh nhân viên một buổi sáng thay vì chỉ họp với giám đốc. Vấn đề thật hiện ra: mỗi yêu cầu mất 12 phút, phần lớn để tìm đúng bản chính sách. Trong 100 yêu cầu cũ, 8 yêu cầu dùng nhầm bản hết hiệu lực.</p><p>Khách xin chatbot cho khách hàng. Thứ họ cần là công cụ tra cứu cho nhân viên.</p></div><dl><dt>Kết quả</dt><dd>Khách đồng ý thử nội bộ trước. Mục tiêu: từ 12 phút xuống tối đa 5 phút, đúng từ 95% ca kiểm thử.</dd><dt>Tài liệu</dt><dd>Biên bản họp, email xác nhận, brief một trang</dd><dt>BA thấy quen không?</dt><dd>Rất quen. Đây là chỗ BA mạnh nhất.</dd></dl></div>
+<div class="pane" data-t="Tuần 2–4: Dựng thử"><div><blockquote>Một bản chạy được, dù còn xấu, tốt hơn một bản mô tả đẹp.</blockquote><p>FDE tự code bản đầu tiên cho một nhóm hàng là máy bơm. Nhân viên dán câu hỏi, công cụ gợi ý câu trả lời kèm điều khoản, nhân viên sửa rồi mới gửi.</p><p>Thử trên các ca đã có đáp án, công cụ sai một ca vì lấy nhầm chính sách năm 2024. FDE biết ngay phải sửa ở đâu: gắn ngày hiệu lực cho từng file.</p></div><dl><dt>Kết quả</dt><dd>Hai nhân viên dùng thử trên việc thật.</dd><dt>Tài liệu</dt><dd>Bộ ca kiểm thử có đáp án, một trang mô tả giải pháp</dd><dt>BA thấy quen không?</dt><dd>Một nửa. Viết ca kiểm thử thì quen, tự code thì mới. Đây là khoảng cách lớn nhất.</dd></dl></div>
+<div class="pane" data-t="Tuần 5–10: Đưa vào dùng"><div><blockquote>Demo chạy được chưa phải là xong.</blockquote><p>FDE nối công cụ với hệ thống ticket thật, làm phân quyền, xử lý lúc mất kết nối và chuẩn bị cách quay về bản cũ. Mỗi tuần gửi khách một báo cáo ngắn, tin xấu nói trước.</p><p>Hai nhân viên không chịu dùng. FDE ngồi xem họ làm việc và thấy họ phải mở thêm một cửa sổ. Đưa công cụ vào ngay màn hình ticket là họ dùng.</p></div><dl><dt>Kết quả</dt><dd>5 trong 6 nhân viên dùng mỗi ngày.</dd><dt>Tài liệu</dt><dd>Kế hoạch kiểm thử, đặc tả tích hợp, hướng dẫn một trang, báo cáo tuần</dd><dt>BA thấy quen không?</dt><dd>UAT và hướng dẫn thì quen. Tích hợp, triển khai và theo dõi hệ thống thì phải học.</dd></dl></div>
+<div class="pane" data-t="Cuối: Bàn giao"><div><blockquote>Mình rời đi mà mọi thứ vẫn chạy thì mới là xong.</blockquote><p>FDE viết hướng dẫn vận hành, rồi để anh Tú bên IT tự xử lý một sự cố diễn tập. Chỗ nào anh Tú phải hỏi thì sửa lại tài liệu chỗ đó.</p><p>FDE báo kết quả đúng như đã hứa đo, kể cả phần chưa đạt. Phần “lọc chính sách theo ngày hiệu lực” được giữ lại cho khách hàng sau.</p></div><dl><dt>Kết quả</dt><dd>Khách tự vận hành. Công ty có một phần dùng lại được.</dd><dt>Tài liệu</dt><dd>Hướng dẫn vận hành, phiếu bàn giao, báo cáo kết quả</dd><dt>BA thấy quen không?</dt><dd>Viết tài liệu thì quen. Phần vận hành thì mới.</dd></dl></div>
+</div>
+</section>
+
+<section class="band">
+<h2>BA mô tả thứ cần làm, FDE chịu trách nhiệm để nó chạy</h2>
+<p>Cả hai đều phải hiểu khách hàng. Điểm khác là công việc của BA thường được chuyển cho đội khác làm tiếp, còn FDE giữ nó đến cùng.</p>
+<table class="stack"><thead><tr><th>Khi…</th><th>BA thường</th><th>FDE thường</th></tr></thead><tbody>
+<tr><td>Khách nêu yêu cầu</td><td>Làm rõ, viết thành đặc tả</td><td>Làm rõ, rồi dựng thử để khách phản ứng trên thứ thật</td></tr>
+<tr><td>Cần tài liệu</td><td>SRS, use case đầy đủ để đội khác làm theo</td><td>Một trang đủ để quyết định, vì chính mình làm tiếp</td></tr>
+<tr><td>Yêu cầu còn mơ hồ</td><td>Hỏi đến khi rõ rồi mới chuyển</td><td>Hỏi đủ để thử một phần nhỏ, rồi học từ kết quả</td></tr>
+<tr><td>Được coi là xong</td><td>Yêu cầu được duyệt, UAT đạt</td><td>Người dùng dùng thật và con số thay đổi</td></tr>
+<tr><td>Gặp lỗi khi chạy thật</td><td>Phân tích, chuyển cho đội kỹ thuật</td><td>Tự tìm nguyên nhân, thường tự sửa</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:12px">Các nguồn tôi đọc hầu như không so trực tiếp hai vai trò này, nên bảng là suy luận từ mô tả của từng vai trò.</p>
+</section>
+
+<section class="band tint">
+<h2>BA có hai lối vào, và một lối không đòi viết code</h2>
+<p>Palantir, nơi khởi đầu mô hình này, được mô tả là chia đội tại chỗ khách thành hai nửa.</p>
+<div class="two" style="margin-top:20px">
+<div><h3>Echo: người tìm đúng bài toán</h3><p>Ở cạnh khách, hiểu nghiệp vụ, chọn việc đáng làm, giữ quan hệ. Không phải vai trò viết code chính. Một số công ty gọi là <b>Deployment Strategist</b>.</p><p>Gần với BA nhất. Bạn có thể nhắm vị trí này trước.</p></div>
+<div><h3>Delta: người dựng giải pháp</h3><p>Kỹ sư phần mềm làm cạnh khách, biến yêu cầu mơ hồ thành thứ chạy được. Đây là vai trò mà ngày nay được gọi là <b>FDE</b>.</p><p>Muốn vào lối này, bạn cần tự viết và triển khai được phần mềm.</p></div>
+</div>
+<div class="two" style="margin-top:28px">
+<div><h3>Bạn đã có</h3><ul><li>Phỏng vấn, tách yêu cầu khỏi vấn đề thật</li><li>Viết rõ phạm vi và tiêu chí nghiệm thu</li><li>Vẽ quy trình, nhìn ra ngoại lệ</li><li>Viết ca kiểm thử và tổ chức UAT</li></ul></div>
+<div><h3>Cần học thêm, theo thứ tự</h3><ol><li>Lập trình vừa đủ để dựng công cụ nhỏ: Python hoặc JavaScript, SQL</li><li>Gọi API và ghép dữ liệu giữa hai hệ thống</li><li>Dùng mô hình AI và đo chất lượng câu trả lời</li><li>Đưa lên máy chủ, phân quyền, xem nhật ký lỗi</li></ol></div>
+</div>
+</section>
+
+<section class="band">
+<h2>Dễ nhầm với những vai trò này</h2>
+<table class="stack"><thead><tr><th>Vai trò</th><th>Giống FDE</th><th>Khác FDE</th></tr></thead><tbody>
+<tr><td>Kỹ sư giải pháp</td><td>Gặp khách, làm demo</td><td>Chủ yếu hỗ trợ trước khi ký hợp đồng, ít khi chịu trách nhiệm bản chạy thật</td></tr>
+<tr><td>Tư vấn</td><td>Tìm hiểu, đề xuất</td><td>Thường đưa khuyến nghị rồi rời đi, không mang bài học về một sản phẩm</td></tr>
+<tr><td>Kỹ sư triển khai</td><td>Cài đặt ở chỗ khách</td><td>Triển khai sản phẩm có sẵn, ít phải xây thêm</td></tr>
+<tr><td>Lập trình viên sản phẩm</td><td>Viết code dùng thật</td><td>Làm một tính năng cho nhiều khách. FDE làm nhiều thứ cho một khách</td></tr>
+</tbody></table>
+<div class="nums">
+<div><b>khoảng 25%</b>thời gian ở chỗ khách, theo kỳ vọng của Palantir</div>
+<div><b>tới 50%</b>thời gian đi công tác, theo tin tuyển FDE của OpenAI tại San Francisco</div>
+<div><b>từ 5 năm</b>kinh nghiệm kỹ thuật, cũng trong tin này. Palantir nhận cả người mới có một năm</div>
+</div>
+<h3 style="margin-top:32px">Mặt trái nên biết trước</h3>
+<ul><li>Chức danh chưa có chuẩn. Có nơi gọi là FDE nhưng việc thật là bán hàng hoặc hỗ trợ kỹ thuật, nên hãy đọc kỹ mô tả.</li><li>Gần như làm hai nghề cùng lúc, họp nhiều, đi nhiều, dễ kiệt sức.</li><li>Dễ biến thành đội làm thuê theo yêu cầu, nếu không giữ phạm vi và không để lại gì dùng lại được.</li></ul>
+</section>
+
+<section class="band tint">
+<h2>Cần tài liệu nào thì gọi skill đó</h2>
+<p>FDE không có bộ tài liệu chuẩn như SRS của BA. Bộ mẫu dưới đây được tổng hợp từ tài liệu công khai và cố ý giữ ngắn. Bạn cứ nói câu ở cột giữa với Claude Code.</p>
+<table class="stack"><thead><tr><th>Việc</th><th>Nói thế này</th><th>Skill</th></tr></thead><tbody>
+<tr><td>Gặp khách hàng</td><td>“Chuẩn bị họp khách hàng về…”, “Viết biên bản họp từ ghi chú này”</td><td><a href="fde-customer-meeting/SKILL.md">fde-customer-meeting</a></td></tr>
+<tr><td>Chốt và theo dõi dự án</td><td>“Viết brief dự án”, “Báo cáo tuần cho khách”, “Dự án đang ở giai đoạn nào?”</td><td><a href="fde-engagement/SKILL.md">fde-engagement</a></td></tr>
+<tr><td>Dựng bản thử</td><td>“Làm prototype vài phương án”</td><td><a href="prototype/SKILL.md">prototype</a> (chưa cài vào Claude Code)</td></tr>
+<tr><td>Viết tài liệu phần mềm</td><td>“Mô tả giải pháp”, “Đặc tả tích hợp API với…”, “Viết runbook bàn giao”</td><td><a href="fde-solution-doc/SKILL.md">fde-solution-doc</a></td></tr>
+<tr><td>Kiểm thử</td><td>“Kế hoạch kiểm thử”, “Lập bộ ca có đáp án”, “Báo cáo lỗi này”</td><td><a href="fde-testing/SKILL.md">fde-testing</a></td></tr>
+</tbody></table>
+</section>
+
+<section class="band">
+<h2>Thử nghĩ như một FDE</h2>
+<p>Bốn tình huống. Chọn cách bạn sẽ làm, rồi đọc lý do.</p>
+<div id="quiz"></div>
+<h3 style="margin-top:28px">Bài tập để hết mơ hồ</h3>
+<ol><li>Chọn một người quen có việc lặp lại hằng ngày: chủ quán, kế toán, giáo vụ.</li><li>Ngồi xem họ làm 30 phút, viết biên bản và brief một trang. Nhớ ghi con số hiện tại.</li><li>Dựng một công cụ nhỏ, kể cả chỉ bằng bảng tính và AI. Thử trên 10 ca có đáp án.</li><li>Để họ dùng một tuần mà không nhắc. Họ còn dùng không, con số có đổi không?</li></ol>
+<p style="margin-top:12px">Làm xong bốn bước này, bạn đã đi qua một vòng FDE thu nhỏ và có một câu chuyện thật để kể khi phỏng vấn.</p>
+</section>
+
+<section class="band tint">
+<h2>Nguồn, và nên tin đến đâu</h2>
+<table class="stack"><thead><tr><th>Nguồn</th><th>Dùng cho</th><th>Mức tin cậy</th></tr></thead><tbody>
+<tr><td><a href="https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers">The Pragmatic Engineer</a></td><td>Định nghĩa, lịch sử Palantir, thời gian ở chỗ khách</td><td>Tốt: có phỏng vấn người trong nghề</td></tr>
+<tr><td><a href="https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/">Tin tuyển dụng của OpenAI</a></td><td>Yêu cầu, tỷ lệ đi công tác</td><td>Tốt: nguồn gốc, nhưng chỉ đúng cho một công ty</td></tr>
+<tr><td><a href="https://www.datacamp.com/blog/what-is-forward-deployed-engineer">DataCamp</a>, <a href="https://posthog.com/blog/forward-deployed-engineer.md">PostHog</a></td><td>So sánh vai trò, mặt trái</td><td>Khá: bài của doanh nghiệp, một số ý không dẫn nguồn</td></tr>
+<tr><td><a href="https://umbrex.com/resources/the-forward-deployed-engineer-playbook/">Umbrex Playbook</a></td><td>Giai đoạn, loại tài liệu</td><td>Khung của một công ty tư vấn, không phải chuẩn</td></tr>
+<tr><td><a href="https://getperspective.ai/blog/fde-discovery-playbook-validating-requirements-before-you-build-2026">Perspective AI</a></td><td>Cách phỏng vấn, giai đoạn</td><td>Ý hay, nhưng bài viết kiêm quảng cáo sản phẩm của họ. Tôi không dùng số liệu ở đây</td></tr>
+<tr><td><a href="https://www.oxagile.com/article/forward-deployed-palantir-style/">Oxagile</a>, <a href="https://www.paraform.com/insights/forward-deployed-engineer-vs-deployment-strategist">Paraform</a></td><td>Echo, Delta, Deployment Strategist</td><td>Nguồn thứ cấp. Tôi mới đọc tóm tắt qua tìm kiếm, chưa đọc toàn bài</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:14px">Tra cứu tháng 12/2026. Dự án Minh Phát, tên người và số liệu của dự án này là giả định.</p>
+</section>
+
+<script>
+{
+const $=(s,r=document)=>[...r.querySelectorAll(s)];
+for(const t of $('.stack')){const h=$('th',t).map(x=>x.textContent);for(const r of $('tbody tr',t))$('td',r).forEach((c,i)=>c.dataset.l=h[i])}
+const bar=document.querySelector('.steps'),panes=$('.pane');
+const show=(n,focus)=>panes.forEach((p,i)=>{p.hidden=i!==n;const b=bar.children[i];b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1;if(focus&&i===n)b.focus()});
+panes.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.id='tab'+i;p.id='pane'+i;b.textContent=p.dataset.t;b.setAttribute('role','tab');b.setAttribute('aria-controls',p.id);p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',b.id);b.onclick=()=>show(i);bar.append(b)});
+bar.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)show(($('button',bar).indexOf(document.activeElement)+d+panes.length)%panes.length,true)};
+show(1);
+const qs=[
+["Giám đốc nói: “Anh cần một dashboard.” Bạn làm gì trước?",["Vẽ ba mẫu dashboard để anh ấy chọn","Hỏi lần gần nhất anh ấy cần số liệu là khi nào, và đã quyết định gì từ nó","Viết đặc tả dashboard thật chi tiết"],1,"Dashboard là giải pháp khách tự nghĩ ra. Hỏi về lần gần nhất sẽ lộ ra quyết định họ cần đưa ra. Có khi một tin nhắn mỗi sáng là đủ."],
+["Demo rất được khen, nhưng hai tuần sau không ai dùng. Bạn làm gì?",["Thêm tính năng cho hấp dẫn hơn","Gửi lại tài liệu hướng dẫn","Ngồi xem một người làm việc thật, không hướng dẫn gì"],2,"Lời khen không phải bằng chứng. Quan sát cho biết công cụ vướng ở đâu trong ngày làm việc của họ. Thêm tính năng lúc này là đoán."],
+["Công cụ AI đúng 18 trên 20 ca. Hai ca sai đều bịa ra điều khoản không có thật. Đưa vào dùng được chưa?",["Chưa, vì bịa căn cứ là lỗi không được phép có dù tỷ lệ chung cao","Được, 90% là cao","Được, miễn là ghi chú “AI có thể sai”"],0,"Tỷ lệ chung che mất loại lỗi. Có những ca chỉ cần sai một lần là dừng, và phải thống nhất chúng với khách trước khi chạy thử."],
+["Giữa dự án, khách xin thêm một tính năng nhỏ. Bạn trả lời sao?",["Đồng ý để giữ quan hệ","Từ chối vì ngoài phạm vi","Ghi nhận, rồi nói rõ nó phục vụ mục tiêu nào, tốn bao nhiêu và việc gì phải lùi lại"],2,"Khách mới là người chọn, nhưng họ cần thấy cái giá. Đồng ý ngay thì phạm vi phình ra, từ chối ngay thì có thể bỏ lỡ nhu cầu thật."]];
+const box=document.getElementById('quiz');
+qs.forEach(([q,opts,right,why],n)=>{const d=document.createElement('div');d.className='q';const p=document.createElement('p');p.textContent=q;const o=document.createElement('output');
+const bs=opts.map((t,i)=>{const b=document.createElement('button');b.type='button';b.id='q'+n+'o'+i;b.textContent=t;b.onclick=()=>{bs.forEach((x,j)=>{x.classList.toggle('on',j===i);x.classList.toggle('right',j===right)});o.textContent=(i===right?'Đúng. ':'Chưa phải. Nên chọn: “'+opts[right]+'”. ')+why};return b});
+d.append(p,...bs,o);box.append(d)});
+}
+</script>
+</body>
+</html>

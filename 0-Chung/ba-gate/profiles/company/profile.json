@@ -1,0 +1,43 @@
+{
+  "id": "company",
+  "name": "Company use case, 13 fields (BA Zone / Wiegers)",
+  "keywords": [
+    "dự án công ty",
+    "dự án của công ty",
+    "mẫu công ty",
+    "mẫu của công ty",
+    "template công ty",
+    "cho công ty",
+    "ở công ty",
+    "company template",
+    "company project",
+    "13 trường",
+    "13 field",
+    "13-field",
+    "ba zone"
+  ],
+  "outline": [],
+  "tables": {
+    "uc": [
+      "Use Case ID",
+      "Use Case Name",
+      "Created By",
+      "Last Updated By",
+      "Date Created",
+      "Date Last Updated",
+      "Actor",
+      "Description",
+      "Preconditions",
+      "Postconditions",
+      "Priority",
+      "Frequency of Use",
+      "Normal Course of Events",
+      "Alternative Courses",
+      "Exceptions",
+      "Includes",
+      "Special Requirements",
+      "Assumptions",
+      "Notes and Issues"
+    ]
+  }
+}

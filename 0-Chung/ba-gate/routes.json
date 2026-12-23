@@ -1,0 +1,369 @@
+{
+  "copies": [
+    "~/.claude/skills/ba-gate",
+    "~/Downloads/skill_Ba/0-Chung/ba-gate"
+  ],
+  "ambiguous": {
+    "fpt software": "FPT here is a company, not FPT University: use the school template, the company template, or a template they gave you?",
+    "fsoft": "FPT here is a company, not FPT University: use the school template, the company template, or a template they gave you?",
+    "fpt telecom": "FPT here is a company, not FPT University: use the school template, the company template, or a template they gave you?",
+    "fpt is": "FPT here is a company, not FPT University: use the school template, the company template, or a template they gave you?",
+    "fpt information system": "FPT here is a company, not FPT University: use the school template, the company template, or a template they gave you?",
+    "fpt smart cloud": "FPT here is a company, not FPT University: use the school template, the company template, or a template they gave you?",
+    "công ty fpt": "FPT here is a company, not FPT University: use the school template, the company template, or a template they gave you?",
+    "tập đoàn fpt": "FPT here is a company, not FPT University: use the school template, the company template, or a template they gave you?"
+  },
+  "source_words": [
+    "từ",
+    "from",
+    "dựa trên",
+    "dựa vào",
+    "dựa theo",
+    "based on",
+    "theo",
+    "cho",
+    "for",
+    "of",
+    "của"
+  ],
+  "source_tasks": [
+    "use-case",
+    "user-story",
+    "srs",
+    "rules-messages",
+    "screen-spec",
+    "nfr"
+  ],
+  "tasks": {
+    "discovery": {
+      "keywords": [
+        "khai thác yêu cầu",
+        "lấy yêu cầu",
+        "thu thập yêu cầu",
+        "làm rõ yêu cầu",
+        "requirements gathering",
+        "discovery",
+        "ý tưởng"
+      ],
+      "skills": {
+        "*": "ba"
+      }
+    },
+    "user-story": {
+      "keywords": [
+        "user story",
+        "user stories",
+        "viết us",
+        "acceptance criteria",
+        "tiêu chí nghiệm thu",
+        "tiêu chí chấp nhận",
+        "viết ac",
+        "given when then",
+        "gherkin"
+      ],
+      "skills": {
+        "*": "user-story-ac-writer"
+      }
+    },
+    "srs": {
+      "keywords": [
+        "srs",
+        "đặc tả yêu cầu phần mềm",
+        "software requirement specification",
+        "software requirements specification",
+        "record of changes"
+      ],
+      "skills": {
+        "fpt": "srs-writer"
+      },
+      "by_template": true,
+      "gap": "no whole-SRS skill for this template: write part by part (srs-overall, use case skill, srs-screen-spec, srs-nfr, srs-br-msg for the method), layout from the template file"
+    },
+    "use-case": {
+      "keywords": [
+        "use case",
+        "usecase",
+        "use cases",
+        "viết uc",
+        "đặc tả uc",
+        "review uc",
+        "uc"
+      ],
+      "skills": {
+        "fpt": "uc-fpt",
+        "company": "uc-company",
+        "*": "uc-company"
+      },
+      "by_template": true
+    },
+    "use-case-diagram": {
+      "keywords": [
+        "use case diagram",
+        "usecase diagram",
+        "sơ đồ use case",
+        "biểu đồ use case",
+        "uc diagram",
+        "sơ đồ uc"
+      ],
+      "skills": {
+        "*": "usecase-diagram"
+      }
+    },
+    "process-diagram": {
+      "keywords": [
+        "flowchart",
+        "bpmn",
+        "swimlane",
+        "lưu đồ",
+        "sơ đồ quy trình",
+        "quy trình nghiệp vụ",
+        "screen flow",
+        "workflow"
+      ],
+      "skills": {
+        "*": "flowchart-bpmn"
+      }
+    },
+    "other-diagram": {
+      "keywords": [
+        "erd",
+        "sequence diagram",
+        "sơ đồ tuần tự",
+        "sơ đồ kiến trúc",
+        "kiến trúc hệ thống",
+        "architecture",
+        "deployment diagram",
+        "context diagram",
+        "sơ đồ ngữ cảnh",
+        "class diagram",
+        "state diagram",
+        "mind map",
+        "sơ đồ",
+        "diagram"
+      ],
+      "skills": {
+        "*": "diagramming"
+      }
+    },
+    "screen-spec": {
+      "keywords": [
+        "đặc tả màn hình",
+        "mô tả màn hình",
+        "screen spec",
+        "field description",
+        "màn hình"
+      ],
+      "skills": {
+        "*": "srs-screen-spec"
+      }
+    },
+    "nfr": {
+      "keywords": [
+        "nfr",
+        "phi chức năng",
+        "non-functional",
+        "non functional",
+        "quality attributes"
+      ],
+      "skills": {
+        "*": "srs-nfr"
+      }
+    },
+    "rules-messages": {
+      "keywords": [
+        "business rule",
+        "business rules",
+        "system message",
+        "quy tắc nghiệp vụ",
+        "br/msg",
+        "msg"
+      ],
+      "skills": {
+        "*": "srs-br-msg"
+      }
+    },
+    "word-export": {
+      "keywords": [
+        "xuất word",
+        "xuất ra word",
+        "xuất pdf",
+        "file docx",
+        "build word",
+        "ghép file word"
+      ],
+      "skills": {
+        "fpt": "srs-docx-builder"
+      },
+      "by_template": true,
+      "gap": "srs-docx-builder reproduces the FPT look only; for another template fill a copy of the user's own Word file (docx skill)"
+    },
+    "uat": {
+      "keywords": [
+        "uat",
+        "nghiệm thu",
+        "user acceptance",
+        "acceptance testing",
+        "acceptance test",
+        "go/no-go",
+        "kiểm thử chấp nhận"
+      ],
+      "skills": {
+        "*": "uat-plan"
+      }
+    },
+    "prototype": {
+      "keywords": [
+        "prototype",
+        "mockup",
+        "demo giao diện",
+        "bản mẫu giao diện"
+      ],
+      "skills": {
+        "*": "prototype"
+      }
+    },
+    "integration": {
+      "keywords": [
+        "tích hợp",
+        "integration",
+        "data mapping",
+        "ánh xạ dữ liệu",
+        "api spec",
+        "openapi"
+      ],
+      "skills": {
+        "*": "fde-solution-doc"
+      }
+    },
+    "deploy-handover": {
+      "keywords": [
+        "runbook",
+        "triển khai cho khách",
+        "bàn giao",
+        "handover",
+        "go-live",
+        "hướng dẫn vận hành",
+        "tài liệu vận hành",
+        "tài liệu cài đặt",
+        "hướng dẫn sử dụng"
+      ],
+      "skills": {
+        "*": "fde-solution-doc"
+      }
+    },
+    "ai-eval": {
+      "keywords": [
+        "đánh giá llm",
+        "ai eval",
+        "llm eval",
+        "đánh giá chất lượng ai",
+        "đánh giá ai",
+        "bộ ca có đáp án",
+        "golden set",
+        "tỷ lệ đạt",
+        "phân loại lỗi"
+      ],
+      "skills": {
+        "*": "fde-testing"
+      }
+    },
+    "test-cases": {
+      "keywords": [
+        "test case",
+        "test cases",
+        "testcase",
+        "testcases",
+        "viết tc",
+        "ca kiểm thử",
+        "bộ test",
+        "kịch bản test",
+        "kịch bản kiểm thử",
+        "tài liệu test",
+        "test coverage",
+        "kiểm thử chức năng",
+        "kiểm thử",
+        "functional test"
+      ],
+      "skills": {
+        "*": "test-case-writer"
+      }
+    },
+    "test-plan": {
+      "keywords": [
+        "test plan",
+        "kế hoạch test",
+        "kế hoạch kiểm thử",
+        "test strategy",
+        "chiến lược kiểm thử"
+      ],
+      "skills": {
+        "*": "fde-testing"
+      }
+    },
+    "defect-report": {
+      "keywords": [
+        "defect report",
+        "bug report",
+        "báo cáo lỗi",
+        "log bug"
+      ],
+      "skills": {
+        "*": "fde-testing"
+      }
+    },
+    "project-brief": {
+      "keywords": [
+        "brief dự án",
+        "viết brief",
+        "brief một trang",
+        "project brief",
+        "tiêu chí thành công",
+        "chốt phạm vi",
+        "phạm vi dự án",
+        "báo cáo tuần",
+        "weekly report",
+        "weekly status",
+        "báo cáo kết quả dự án",
+        "giai đoạn nào",
+        "dự án fde"
+      ],
+      "skills": {
+        "*": "fde-engagement"
+      }
+    },
+    "customer-meeting": {
+      "keywords": [
+        "phỏng vấn khách hàng",
+        "câu hỏi phỏng vấn",
+        "họp khách hàng",
+        "họp với khách hàng",
+        "gặp khách hàng",
+        "chuẩn bị họp",
+        "biên bản họp",
+        "tóm tắt cuộc họp",
+        "tóm tắt buổi họp",
+        "ghi chú họp",
+        "email xác nhận",
+        "meeting minutes",
+        "meeting notes",
+        "stakeholder interview"
+      ],
+      "skills": {
+        "*": "fde-customer-meeting"
+      }
+    },
+    "solution-doc": {
+      "keywords": [
+        "mô tả giải pháp",
+        "thiết kế giải pháp",
+        "tài liệu giải pháp",
+        "solution design",
+        "luồng hiện tại",
+        "tài liệu kiến trúc"
+      ],
+      "skills": {
+        "*": "fde-solution-doc"
+      }
+    }
+  }
+}

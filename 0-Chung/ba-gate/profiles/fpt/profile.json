@@ -1,0 +1,47 @@
+{
+  "id": "fpt",
+  "name": "FPT University capstone (EDUA Report 3 SRS)",
+  "keywords": [
+    "fpt",
+    "fptu",
+    "fpt university",
+    "đại học fpt",
+    "edua",
+    "đồ án",
+    "capstone",
+    "report 3",
+    "sep490"
+  ],
+  "outline": [
+    "Record of Changes",
+    "Software Requirement Specification",
+    "Overall Requirements",
+    "Use Case Specifications",
+    "Functional Requirements",
+    "Non-Functional Requirements",
+    "Requirement Appendix"
+  ],
+  "tables": {
+    "uc": [
+      "Primary Actors",
+      "Secondary Actors",
+      "Description",
+      "Preconditions",
+      "Postconditions",
+      "Normal Flow",
+      "Alternative Flow"
+    ],
+    "messages": [
+      "Message code",
+      "Message Type",
+      "Context",
+      "Content"
+    ],
+    "uc-catalog": [
+      "ID",
+      "Use Case",
+      "Feature",
+      "Use Case Description"
+    ]
+  }
+}

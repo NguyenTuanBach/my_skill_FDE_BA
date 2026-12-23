@@ -1,0 +1,46 @@
+{
+  "title": "1.2.1 Internship registration and outline approval process",
+  "type": "bpmn",
+  "lanes": [
+    {"id": "student", "name": "Student"},
+    {"id": "system", "name": "System"},
+    {"id": "ai", "name": "AI/LLM Service"},
+    {"id": "lecturer", "name": "Lecturer"}
+  ],
+  "nodes": [
+    {"id": "s",   "type": "start",    "name": "Start", "lane": "student"},
+    {"id": "t1",  "type": "task",     "name": "Upload acceptance letter", "lane": "student"},
+    {"id": "t2",  "type": "task",     "name": "Read letter fields", "lane": "ai"},
+    {"id": "t3",  "type": "task",     "name": "Confirm values and submit registration", "lane": "student"},
+    {"id": "t4",  "type": "task",     "name": "Check rules and notify lecturer", "lane": "system"},
+    {"id": "g1",  "type": "gateway",  "name": "Registration decision?", "lane": "lecturer"},
+    {"id": "t6",  "type": "task",     "name": "Create milestones M1-M5", "lane": "system"},
+    {"id": "t7",  "type": "task",     "name": "Write and submit outline", "lane": "student"},
+    {"id": "g2",  "type": "gateway",  "name": "Rules passed?", "lane": "system"},
+    {"id": "t9",  "type": "task",     "name": "Comment and detect outcomes", "lane": "ai"},
+    {"id": "g3",  "type": "gateway",  "name": "Outline decision?", "lane": "lecturer"},
+    {"id": "t11", "type": "task",     "name": "Set In Progress, accept M2", "lane": "system"},
+    {"id": "e",   "type": "end",      "name": "Internship started", "lane": "system"},
+    {"id": "x1",  "type": "end-error","name": "Registration rejected", "lane": "lecturer"},
+    {"id": "x2",  "type": "end-error","name": "Outline rejected", "lane": "lecturer"}
+  ],
+  "flows": [
+    {"from": "s",   "to": "t1"},
+    {"from": "t1",  "to": "t2"},
+    {"from": "t2",  "to": "t3"},
+    {"from": "t3",  "to": "t4"},
+    {"from": "t4",  "to": "g1"},
+    {"from": "g1",  "to": "t6", "label": "Confirm"},
+    {"from": "g1",  "to": "t3", "label": "Request revision"},
+    {"from": "g1",  "to": "x1", "label": "Reject"},
+    {"from": "t6",  "to": "t7"},
+    {"from": "t7",  "to": "g2"},
+    {"from": "g2",  "to": "t7", "label": "No"},
+    {"from": "g2",  "to": "t9", "label": "Yes"},
+    {"from": "t9",  "to": "g3"},
+    {"from": "g3",  "to": "t11", "label": "Approve"},
+    {"from": "g3",  "to": "t7", "label": "Request revision"},
+    {"from": "g3",  "to": "x2", "label": "Reject"},
+    {"from": "t11", "to": "e"}
+  ]
+}

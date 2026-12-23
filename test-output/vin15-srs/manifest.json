@@ -1,0 +1,11 @@
+{
+  "title": "VIN-15 PROJECT REPORT",
+  "subtitle": "Software Requirement Specification - Pilot: Internship Registration and Internship Outline",
+  "date_line": "- Hanoi, Dec 2026 -",
+  "footer": "VIN-15 - SRS (pilot, 5 use cases)",
+  "page": "A4",
+  "font": "Calibri",
+  "font_size": 11,
+  "toc_levels": 4,
+  "parts": ["00-record.md", "01-overall.md", "02-usecases.md", "03-screens.md", "05a-br-registry.md", "05b-msg-registry.md"]
+}
